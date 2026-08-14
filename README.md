@@ -16,6 +16,12 @@ SSH/SFTP or release-deployment workflow first. Then upload an `.ocmod.zip` that
 contains only `install.xml`, refresh **Extensions → Modifications**, and refresh
 the theme cache. Do not relax the Installer's allowed-directory policy.
 
+Before enabling SEO Pro, run
+`seo_pro_oc3.ocmod/migrations/001_add_main_category.sql` once. Replace the `oc_`
+prefix in the migration with the `DB_PREFIX` value from `config.php`. The migration
+creates the `main_category` column and its supporting index; it is intentionally not
+executed by opening or saving the store settings page.
+
 ### Compatible
 Opencart 2.3<br/>
 OpenCart 3.0

@@ -36,10 +36,6 @@
                 if (isset($this->request->post['config_file_max_size'])) {
             ]]></search>
             <add position="before"><![CDATA[
-                $qu = $this->db->query("DESCRIBE " . DB_PREFIX . "product_to_category `main_category`");
-                if ($qu->num_rows == 0) {
-                    $this->db->query("ALTER TABLE " . DB_PREFIX ."product_to_category ADD `main_category` tinyint(1) COLLATE utf8_general_ci NOT NULL DEFAULT '0' AFTER `category_id`");
-                }
                 if (isset($this->request->post['config_seo_url_type'])) {
                     $data['config_seo_url_type'] = $this->request->post['config_seo_url_type'];
                 } elseif ($this->config->get('config_seo_url_type')) {
