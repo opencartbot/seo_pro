@@ -2,7 +2,7 @@
 <modification>
     <name>SEO Pro</name>
     <code>seo_pro</code>
-    <version>1.6</version>
+    <version>1.7</version>
     <author>eniarku fork</author>
     <link>https://github.com/eniarku/seo_pro</link>
     
@@ -226,6 +226,7 @@
             <search><![CDATA[$this->cache->delete('product');]]></search>
             <add position="after"><![CDATA[
                $this->cache->delete('seo_pro');
+               $this->cache->delete('product.seopath');
             ]]></add>
         </operation>
     </file>
@@ -269,6 +270,8 @@
             <search><![CDATA[$this->cache->delete('category');]]></search>
             <add position="after"><![CDATA[
                $this->cache->delete('seo_pro');
+               $this->cache->delete('category.seopath');
+               $this->cache->delete('product.seopath');
             ]]></add>
         </operation>
     </file>
@@ -290,16 +293,5 @@
             ]]></add>
         </operation>
     </file>
-
-    <file path="catalog/view/theme/*/template/checkout/cart.twig" error="skip">
-        <operation error="skip">
-            <search><![CDATA[onclick="cart.remove('{{ product.cart_id }}');"]]></search>
-            <add position="replace"><![CDATA[onclick="cart.remove('{{ product.cart_id }}');location.reload();"]]></add>
-        </operation>
-        <operation error="skip">
-            <search><![CDATA[onclick="voucher.remove('{{ voucher.key }}');"]]></search>
-            <add position="replace"><![CDATA[onclick="voucher.remove('{{ voucher.key }}');location.reload();"]]></add>
-        </operation>
-    </file> 
 
 </modification>

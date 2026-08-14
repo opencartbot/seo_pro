@@ -8,6 +8,14 @@ Free extension to create clean URLs (also sometimes referred to as RESTful URLs,
 Install ocmod.zip and update modification cache. 
 Go to store settings, on tab Server turn on "Use SEO URLs" field and choose SEO type "SEO Pro".
 
+### OpenCart 3.0.5.1 installation
+OpenCart 3.0.5.1's Installer intentionally does not permit an extension archive to
+write to `catalog/controller/startup/`. Deploy
+`seo_pro_oc3.ocmod/upload/catalog/controller/startup/seo_pro.php` with your normal
+SSH/SFTP or release-deployment workflow first. Then upload an `.ocmod.zip` that
+contains only `install.xml`, refresh **Extensions → Modifications**, and refresh
+the theme cache. Do not relax the Installer's allowed-directory policy.
+
 ### Compatible
 Opencart 2.3<br/>
 OpenCart 3.0
